@@ -1,0 +1,203 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Trip Planner - Tripla</title>
+        <link rel="stylesheet" href="css/global.css?v=4">
+        <link rel="stylesheet" href="css/planner.css?v=4">
+        <!-- SortableJS CDN -->
+        <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+        <!-- Leaflet CSS & JS -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    </head>
+    <body>
+        <header class="navbar">
+            <div class="navbar-inner">
+                <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+                <nav class="nav-links">
+                    <a href="index.html">Community</a>
+                    <a href="booking.html">Booking</a>
+                    <a href="trip-planner.html" class="active">Planning</a>
+                    <a href="about.html">About Us</a>
+                    
+                </nav>
+            </div>
+        </header>
+
+        <main class="page-content" style="flex: 1; padding: 0; max-width: 100%; display: flex; overflow: hidden; height: calc(100vh - 80px);">
+            <div class="planner-container" style="flex: 1;">
+            <!-- CỘT 1: Sidebar (Trips & Saved Places) -->
+            <div class="planner-col sidebar">
+                <!-- Quản lý chuyến đi (Trip Selector) -->
+                <div class="trip-selector">
+                    <h3 style="border-bottom: 2px solid var(--border); margin-bottom: 8px;">Chọn Chuyến Đi</h3>
+                    <select id="trip-select" class="form-control" style="padding:4px; font-size:14.4px;text-align: center;" onchange="onTripChange()">
+                        <!-- Rendered by JS -->
+                    </select>
+                    <button class="btn btn-outline btn-sm" style="margin-left:0; font-size:11px;" onclick="createNewTrip()">Tạo chuyến đi mới</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; margin-bottom: 0;">
+                    <h3 style="margin: 0; padding: 0;">Địa điểm đã lưu</h3>
+                </div>
+                <p style="font-size:12px; font-weight:normal;font-style:italic">Kéo sang lịch trình</p>
+                <div><button class="btn btn-outline btn-sm" style="font-size:12px; margin-left:0; margin-top: 4px; border-radius: 5px; width: 240px " onclick="createCustomActivity()">Thêm hoạt động</button></div>
+                <hr style="margin-bottom: 8px; margin-top: 8px;">
+
+                
+                <div id="saved-places" class="list-group">
+                    <!-- Sẽ được render từ DB -->
+                </div>
+            </div>
+
+            <!-- CỘT 2: Timeline (Calendar View) -->
+            <div class="planner-col timeline">
+                <div class="timeline-header">
+                    <div>
+                        <h3 style="margin:0; border:none; padding:0;" id="current-trip-name">Chưa chọn chuyến đi</h3>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline btn-sm" onclick="addDay()">Thêm Ngày</button>
+                        <button class="btn btn-outline btn-sm" onclick="removeDay()" style="color: #e53935; border-color: #e53935;">Xóa Ngày</button>
+                        <button class="btn btn-outline btn-sm" id="btn-delete-trip" onclick="deleteCurrentPlan()" style="color: #e53935; border-color: #e53935;">Xóa Kế Hoạch</button>
+                    </div>
+                </div>
+                
+                <div id="days-tabs" class="days-tabs-container"></div>
+                
+                <div id="days-container" class="calendar-container">
+                    <div class="empty-state" style="margin-top:64px; text-align:center;">
+                        <div style="font-size: 64px; margin-bottom:16px;">🏝️</div>
+                        <h2 style="margin-bottom:8px; font-size:28.8px;">Bạn chưa chọn chuyến đi nào!</h2>
+                        <p style="color:var(--text-muted); margin-bottom: 32px;">Đừng để thanh xuân trôi qua tẻ nhạt. Hãy bắt đầu lên kế hoạch ngay.</p>
+                        <button class="btn btn-primary" style="padding: 16px 40px; font-size:17.6px; box-shadow:0 4px 20px rgba(0,0,0,0.2); transition: all 0.3s ease;" onclick="createNewTrip()">+ TẠO KẾ HOẠCH NGAY</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT 3: Map & Info -->
+            <div class="planner-col map" style="padding: 24px; display: flex; flex-direction: column; background: #fafbfa;">
+                <div style="height: 35%; width: 100%; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); flex-shrink: 0;">
+                    <div id="map" style="height: 100%; width: 100%;"></div>
+                </div>
+                <div id="trip-info" style="flex: 1; width: 100%; padding: 24px; background: white; border: 1px solid var(--border); border-radius: 12px; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
+                    
+                    <!-- Itinerary Section (New) -->
+                    <h3 style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                    Chi tiết hoạt động
+                    </h3>
+                    <div id="trip-itinerary" style="margin-bottom: 24px; font-size: 14.4px; color: var(--text-main);">
+                        <div style="color: var(--text-muted); font-style: italic;">Chưa có hoạt động nào trong lịch trình.</div>
+                    </div>
+
+                    <!-- Trip Notes Section -->
+                    <h3 style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                    Ghi chú chuyến đi
+                    </h3>
+                    <textarea id="trip-notes" placeholder="Ví dụ: 7h sáng đi dạo biển..." style="width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 14.4px; margin-bottom: 24px; resize: vertical;"></textarea>
+                    
+                    <!-- Paid Items Section -->
+                    <div id="paid-services-container" style="background: rgba(87, 192, 49, 0.05); border: 1px solid var(--primary); border-radius: 8px; padding: 16px; margin-bottom: 24px; display: none;">
+                        <h3 style=" margin-bottom:16px  ; color: #febb02;align-items:   center; gap: 8px; font-size: 15.2px;">
+                            Dịch vụ đã thanh toán
+                        </h3>
+                        <div id="paid-breakdown" style="font-size: 14.4px; color: var(--text-main);"></div>
+                    </div>
+
+                    <!-- Unpaid Items Section -->
+                    <h3 style="margin-bottom: 12px; color: #febb02; display: flex; align-items: center; gap: 8px; font-size: 16px;">
+                    Chi phí dự kiến
+                    </h3>
+                    <div class="cost-breakdown" id="cost-breakdown" style="margin-bottom: 16px; font-size: 15.2px;">
+                        <!-- JS Fill -->
+                        <div style="color: var(--text-muted); font-style: italic;">Chưa có dịch vụ nào trong lịch trình.</div>
+                    </div>
+                    <div style="border-top: 1px dashed var(--border); padding-top: 16px; margin-bottom: 24px; font-size: 19.2px; font-weight: bold; display: flex; justify-content: space-between;color: #febb02;">
+                        <span>Cần thanh toán:</span>
+                        <span id="trip-total-cost" style="color: var(--text-main);">0 ₫</span>
+                    </div>
+
+                    <!-- Save Only Button -->
+                    <button class="btn btn-outline" id="btn-sidebar-save" style="width:100%; margin-bottom: 12px; font-size:16px; padding:12px; font-weight:600;" onclick="justSavePlan()">LƯU LỊCH TRÌNH</button>
+
+                    <!-- Save & Checkout Button -->
+                    <button class="btn btn-primary" id="btn-sidebar-pay" style="width:100%; font-size:16px; padding:12px; background: #febb02; color: #fff; border: none; box-shadow:0 4px 12px rgba(254,187,2,0.3);" onclick="saveAndCheckout()">THANH TOÁN CHUYẾN ĐI</button>
+                </div>
+            </div>
+            </div>
+        </main>
+
+        
+        <footer class="tripla-footer">
+            <div class="footer-inner">
+                <div class="footer-col">
+                    <h3>Tripla</h3>
+                    <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                    <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+                </div>
+                            <div class="footer-col">
+                    <h4>Khám phá Tripla</h4>
+                    <ul>
+                        <li><a href="index.html">Cộng đồng (Community)</a></li>
+                        <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                        <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                        <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Chính sách & Điều khoản</h4>
+                    <ul>
+                        <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                        <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                        <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                        <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+            </div>
+        </footer>
+
+        <!-- Modal: Tạo Hoạt Động Cá Nhân -->
+        <div id="custom-activity-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); align-items: center; justify-content: center; z-index: 9999;">
+            <div style="background: #fff; border-radius: 16px; padding: 24px; max-width: 300px; width: 100%; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                <button onclick="closeCustomActivityModal()" style="position: absolute; top: 12px; right: 12px; background: #f0f0f0; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; color: var(--text-main); display: flex; align-items: center; justify-content: center;">&times;</button>
+                <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 16px; color: var(--text-main); font-family: 'Outfit', sans-serif;">Tạo Hoạt động Mới</h3>
+                <label style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 6px;">Tên hoạt động</label>
+                <input type="text" id="custom-activity-title" placeholder="Ví dụ: Ăn sáng, Tắm biển..." style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box; margin-bottom: 16px;">
+                <button class="btn btn-primary" style="width: 100%; padding: 10px;" onclick="saveCustomActivity()">Thêm vào danh sách</button>
+            </div>
+        </div>
+
+        <!-- Modal: Edit Event Time -->
+        <div id="edit-time-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); align-items: center; justify-content: center; z-index: 9999;">
+            <div style="background: #fff; border-radius: 16px; padding: 24px; max-width: 300px; width: 100%; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                <button onclick="closeEditTimeModal()" style="position: absolute; top: 12px; right: 12px; background: #f0f0f0; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; color: var(--text-main); display: flex; align-items: center; justify-content: center;">&times;</button>
+                <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 16px; color: var(--text-main); font-family: 'Outfit', sans-serif;">Chỉnh sửa thời gian</h3>
+                
+                <input type="hidden" id="edit-time-event-id">
+                
+                <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 6px;">Bắt đầu</label>
+                        <input type="time" id="edit-time-start" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 6px;">Kết thúc</label>
+                        <input type="time" id="edit-time-end" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; padding: 10px;" onclick="saveEditTime()">Lưu thay đổi</button>
+            </div>
+        </div>
+
+        <script src="js/partials.js?v=6"></script>
+        <script src="js/ui.js?v=6"></script>
+        <script src="js/auth.js?v=6"></script>
+        <script src="js/api.js?v=6"></script>
+        <script src="js/planner.js?v=6"></script>
+    </body>
+</html>

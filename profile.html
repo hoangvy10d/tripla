@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang cá nhân - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="index.html">Community</a>
+                <a href="booking.html">Booking</a>
+                <a href="trip-planner.html">Planning</a>
+                <a href="about.html">About Us</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Guest View -->
+        <div id="guest-view" class="empty-state" style="display: none; margin-top: 64px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border);">
+            <h3>Bạn chưa đăng nhập</h3>
+            <p style="margin-bottom: 24px;">Vui lòng đăng nhập để xem hồ sơ cá nhân và các chuyến đi của bạn.</p>
+            <a href="login.html" class="btn btn-primary">Đăng nhập ngay</a>
+        </div>
+
+        <!-- Logged-in View -->
+        <div id="user-view" class="profile-container" style="display: none;">
+            <!-- SIDEBAR -->
+            <aside class="profile-sidebar">
+                <img id="profile-cover" class="profile-cover" src="https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?w=800&auto=format&fit=crop&q=60" alt="cover">
+                <img id="profile-avatar" class="avatar" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Guest" alt="avatar">
+                
+                <div class="profile-info-wrapper">
+                    <h2 class="profile-name" id="profile-name">Đang tải...</h2>
+                    <p class="profile-email" id="profile-email">---</p>
+                    <p class="profile-location" id="profile-location" style="display:none;">📍 Hà Nội, Việt Nam</p>
+                    
+                    <div class="member-badge" id="member-badge">
+                        <i>✨</i> Trải nghiệm viên
+                    </div>
+                    
+                    <div id="profile-socials" class="profile-socials"></div>
+
+                    <p class="profile-bio" id="profile-bio" style="display:none;">Yêu thích nhiếp ảnh và khám phá những vùng đất mới.</p>
+                    
+                    <div id="profile-interests" class="profile-interests"></div>
+                    <div id="profile-badges" class="profile-badges"></div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h4 id="stat-followers">0</h4>
+                            <p>Follower</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="stat-following">0</h4>
+                            <p>Đang Follow</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="stat-points">0</h4>
+                            <p>Điểm</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-nav">
+                        <button class="active private-tab" data-target="tab-bookings">🛒 Chuyến đi & Đặt chỗ</button>
+                        <button class="private-tab" data-target="tab-saved">❤️ Địa điểm đã lưu</button>
+                        <button data-target="tab-posts" id="nav-posts" style="display: none;">📸 Bài viết & Reels</button>
+                        <button data-target="tab-reviews" id="nav-reviews">⭐ Đánh giá</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <section class="profile-content">
+                
+                <!-- TAB 1: Bookings -->
+                <div id="tab-bookings" class="tab-pane active">
+                    <h3 class="tab-title">Chuyến đi & Đặt chỗ của bạn</h3>
+                    <div id="bookings-container" class="voucher-grid">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: Saved Places -->
+                <div id="tab-saved" class="tab-pane">
+                    <h3 class="tab-title">Địa điểm yêu thích</h3>
+                    <div id="saved-container" class="saved-grid">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: Reviews -->
+                <div id="tab-reviews" class="tab-pane">
+                    <h3 class="tab-title" id="title-reviews">Đánh giá</h3>
+                    <div id="reviews-container">
+                        <div class="empty-state">
+                            <p>Chưa có đánh giá nào.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Posts -->
+                <div id="tab-posts" class="tab-pane">
+                    <h3 class="tab-title" id="title-posts">Bài viết & Reels</h3>
+                    <div id="posts-container" style="display: grid; gap: 16px;">
+                        <div class="empty-state">
+                            <p>Chưa có bài viết nào.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/seed_demo.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            let targetUserId = new URLSearchParams(window.location.search).get('id');
+            if (!targetUserId && window.location.hash) {
+                const hashParams = new URLSearchParams(window.location.hash.substring(1));
+                targetUserId = hashParams.get('id');
+            }
+            const currentUser = JSON.parse(localStorage.getItem('triplaUser') || 'null');
+            
+            let displayUser = null;
+            let isPublicView = false;
+
+            // Fetch users from API to validate targetUserId
+            const users = await window.TriplaAPI.getUsers();
+
+            if (targetUserId) {
+                displayUser = users.find(u => u.id === targetUserId);
+                if (!displayUser) {
+                    alert('Người dùng không tồn tại!');
+                    window.location.href = 'index.html';
+                    return;
+                }
+                // If it's a different user, activate Public View
+                if (!currentUser || targetUserId !== currentUser.id) {
+                    isPublicView = true;
+                }
+            } else {
+                // No target ID in URL, default to current user
+                displayUser = currentUser;
+            }
+
+            if (!displayUser && !isPublicView) {
+                document.getElementById('guest-view').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('user-view').style.display = 'grid';
+            
+            // Set basic info
+            document.getElementById('profile-name').textContent = displayUser.name;
+            const fallbackAvatar = `https://api.dicebear.com/7.x/adventurer/svg?seed=${displayUser.name}`;
+            document.getElementById('profile-avatar').src = displayUser.avatar || fallbackAvatar;
+            
+            if (isPublicView) {
+                document.getElementById('profile-email').style.display = 'none'; // Hide email in public
+            } else {
+                document.getElementById('profile-email').textContent = displayUser.email || '---';
+            }
+            
+            if (displayUser.role === 'admin') {
+                document.getElementById('member-badge').innerHTML = `<i>👑</i> ${displayUser.level || 'Quản Trị Viên'}`;
+                document.getElementById('member-badge').style.background = 'linear-gradient(135deg, var(--text-main) 0%, #b91c1c 100%)';
+            } else {
+                document.getElementById('member-badge').innerHTML = `<i>✨</i> ${displayUser.level || 'Trải nghiệm viên'}`;
+            }
+
+            // Profile Data Rendering
+            const profileData = await window.TriplaAPI.getProfileData(displayUser.id);
+            if (profileData) {
+                if (profileData.coverImage) {
+                    document.getElementById('profile-cover').src = profileData.coverImage;
+                }
+                if (profileData.location) {
+                    const locEl = document.getElementById('profile-location');
+                    locEl.textContent = `📍 ${profileData.location}`;
+                    locEl.style.display = 'block';
+                }
+                if (profileData.bio) {
+                    const bioEl = document.getElementById('profile-bio');
+                    bioEl.textContent = profileData.bio;
+                    bioEl.style.display = 'block';
+                }
+
+                // Render Socials
+                const socialsContainer = document.getElementById('profile-socials');
+                if (profileData.socials && Object.keys(profileData.socials).length > 0) {
+                    socialsContainer.innerHTML = '';
+                    for (const [platform, handle] of Object.entries(profileData.socials)) {
+                        socialsContainer.innerHTML += `<span class="social-tag social-${platform}">${platform}: ${handle}</span>`;
+                    }
+                }
+
+                // Render Interests
+                const interestsContainer = document.getElementById('profile-interests');
+                if (profileData.interests && profileData.interests.length > 0) {
+                    interestsContainer.innerHTML = profileData.interests.map(i => `<span class="interest-tag">#${i}</span>`).join('');
+                }
+
+                // Render Badges
+                const badgesContainer = document.getElementById('profile-badges');
+                if (profileData.badges && profileData.badges.length > 0) {
+                    badgesContainer.innerHTML = profileData.badges.map(b => `
+                        <div class="achievement-badge" title="${b.label}">
+                            <span class="icon">${b.icon}</span>
+                            <span class="label">${b.label}</span>
+                        </div>
+                    `).join('');
+                }
+
+                document.getElementById('stat-followers').textContent = (profileData.followers || 0).toLocaleString();
+                document.getElementById('stat-following').textContent = (profileData.following || 0).toLocaleString();
+                document.getElementById('stat-points').textContent = (profileData.points || 0).toLocaleString();
+            }
+
+            // Adjust UI for Public View
+            if (isPublicView) {
+                document.querySelectorAll('.private-tab').forEach(el => el.style.display = 'none');
+                document.getElementById('nav-posts').style.display = 'block';
+                document.getElementById('title-posts').textContent = `Bài viết & Reels của ${displayUser.name}`;
+                document.getElementById('title-reviews').textContent = `Đánh giá của ${displayUser.name}`;
+                
+                // Set active tab to posts
+                document.querySelectorAll('.profile-nav button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                document.getElementById('nav-posts').classList.add('active');
+                document.getElementById('tab-posts').classList.add('active');
+            } else {
+                // Private view also has "My Posts"
+                document.getElementById('nav-posts').style.display = 'block';
+                document.getElementById('nav-posts').textContent = '📸 Bài viết của tôi';
+            }
+
+            // Tabs Logic
+            const navButtons = document.querySelectorAll('.profile-nav button');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    navButtons.forEach(b => b.classList.remove('active'));
+                    tabPanes.forEach(p => p.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    document.getElementById(btn.dataset.target).classList.add('active');
+                });
+            });
+
+            // Load Data
+            loadCommunityData(displayUser.id);
+
+            if (!isPublicView) {
+                loadPrivateData();
+            }
+        });
+
+        async function loadCommunityData(userId) {
+            const data = await window.TriplaAPI.getCommunityData();
+            
+            // Filter Posts & Reels
+            const userPosts = data.posts.filter(p => p.userId === userId);
+            const userReels = data.reels.filter(r => r.userId === userId);
+            
+            // Check LocalStorage for unpublished posts if it's the current user
+            const currentUser = JSON.parse(localStorage.getItem('triplaUser') || 'null');
+            let localUserPosts = [];
+            if (currentUser && currentUser.id === userId) {
+                localUserPosts = JSON.parse(localStorage.getItem('triplaUserPosts') || '[]');
+                // Convert local posts to enriched format
+                localUserPosts = localUserPosts.map(p => ({
+                    ...p,
+                    userName: currentUser.name,
+                    userAvatar: currentUser.avatar || `https://api.dicebear.com/7.x/adventurer/svg?seed=${currentUser.name}`
+                }));
+            }
+
+            const combinedPosts = [...localUserPosts, ...userPosts];
+            
+            const postsContainer = document.getElementById('posts-container');
+            const totalPostsCount = combinedPosts.length + userReels.length;
+
+            if (totalPostsCount === 0) {
+                postsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <p>Chưa có bài viết hay Video nào.</p>
+                    </div>`;
+            } else {
+                postsContainer.innerHTML = '';
+                // Render posts (Simplified view for profile)
+                combinedPosts.forEach(p => {
+                    postsContainer.innerHTML += `
+                        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; gap:16px;">
+                            <img src="${p.image}" style="width:100px; height:100px; border-radius:8px; object-fit:cover;">
+                            <div>
+                                <h4 style="margin-bottom:8px;">${p.title}</h4>
+                                <p style="font-size:14.4px; color:var(--text-muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${p.content}</p>
+                                <span style="font-size:12.8px; color:var(--primary); font-weight:600; margin-top:8px; display:inline-block;">❤️ ${p.likes} lượt thích</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                userReels.forEach(r => {
+                    postsContainer.innerHTML += `
+                        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; gap:16px;">
+                            <video src="${r.videoUrl}" style="width:100px; height:100px; border-radius:8px; object-fit:cover; background:#000;" muted loop onmouseover="this.play()" onmouseout="this.pause()"></video>
+                            <div>
+                                <h4 style="margin-bottom:8px;">Reel tại ${r.locationTitle}</h4>
+                                <p style="font-size:14.4px; color:var(--text-muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${r.caption}</p>
+                                <span style="font-size:12.8px; color:var(--primary); font-weight:600; margin-top:8px; display:inline-block;">👁 ${r.views} lượt xem</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Filter Reviews
+            const userReviews = data.reviews.filter(r => r.userId === userId);
+            const reviewsContainer = document.getElementById('reviews-container');
+            
+            if (userReviews.length === 0) {
+                reviewsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <p>Chưa có đánh giá nào.</p>
+                    </div>`;
+            } else {
+                reviewsContainer.innerHTML = '';
+                userReviews.forEach(r => {
+                    reviewsContainer.innerHTML += `
+                        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                <strong>Mã địa điểm: ${r.locationId}</strong>
+                                <span style="display:inline-block; background:var(--accent-yellow); color:var(--text-main); padding:1.6px 8px; border-radius:4px; font-weight:bold; font-size:13.6px;">★ ${r.rating}/5</span>
+                            </div>
+                            <p style="font-size:15.2px;">${r.content}</p>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        async function loadPrivateData() {
+            // Load Bookings
+            const allBookings = JSON.parse(localStorage.getItem('triplaBookings') || '[]');
+            const bookingsContainer = document.getElementById('bookings-container');
+            
+            const currentUser = JSON.parse(localStorage.getItem('triplaUser') || 'null');
+            const userId = currentUser ? currentUser.id : 'u1';
+            
+            // Filter bookings by current user (backward compat: show bookings without userId too)
+            const bookings = allBookings.filter(b => !b.userId || b.userId === userId);
+            
+            let allPlans = [];
+            try {
+                allPlans = await window.TriplaAPI.getPlans(userId);
+            } catch(e) {}
+            
+            const finalizedPlans = allPlans.filter(p => p.status === 'paid' || p.status === 'confirmed' || p.status === 'saved' || p.status === 'in_progress' || p.status === 'draft' || !p.status);
+            const standalone = bookings.filter(b => !b.plan_id && !b.parent_trip);
+            
+            if (bookings.length === 0 && finalizedPlans.length === 0) {
+                bookingsContainer.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <p>Bạn chưa có chuyến đi hay đặt chỗ nào.</p>
+                        <a href="booking.html" class="btn btn-outline" style="margin-top:16px;">Khám phá ngay</a>
+                    </div>`;
+            } else {
+
+                let html = '';
+
+                // 1. Grouped Trips Section (from saved/activated/finalized plans)
+                if (finalizedPlans.length > 0) {
+                    html += `<h4 style="grid-column: 1 / -1; margin-bottom: 8px; font-size: 18px; color: var(--text-main); border-bottom: 2px solid var(--border); padding-bottom: 8px;">Chuyến đi của tôi</h4>`;
+                    
+                    finalizedPlans.forEach(plan => {
+                        const planBookings = bookings.filter(b => b.plan_id === plan.plan_id || b.parent_trip === plan.plan_name);
+                        const tripTotal = planBookings.reduce((acc, curr) => acc + curr.price, 0);
+                        const fmtTotal = tripTotal > 0 ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(tripTotal) : 'Miễn phí';
+                        const groupId = 'group-' + plan.plan_id;
+                        
+                        let childrenHtml = planBookings.length > 0 ? planBookings.map(b => {
+                            const fmt = b.price > 0 ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(b.price) : 'Miễn phí';
+                            const typeLabel = b.type === 'stay' ? 'Khách sạn' : b.type === 'bus' ? 'Xe khách' : 'Vé tham quan';
+                            let icon = b.type === 'stay' ? '🏨' : b.type === 'bus' ? '🚌' : '🎟️';
+                            
+                            return `
+                                <div style="padding: 12px; border-left: 3px solid var(--primary); margin-left: 8px; margin-bottom: 8px; background: rgba(87,192,49,0.05); border-radius: 0 8px 8px 0; transition: all 0.2s;">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                        <strong style="font-size:14px; color: var(--text-main);">${icon} ${b.name}</strong>
+                                        <span style="font-size:11px; color:var(--text-muted); background: white; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border);">Mã: ${b.id}</span>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; font-size:13px;">
+                                        <span style="color:var(--text-muted);">${typeLabel}</span>
+                                        <span style="color:var(--primary); font-weight:600;">${fmt}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') : '<div style="color:var(--text-muted); font-size:13px; font-style:italic; padding: 12px;">Chuyến đi tự túc, không có dịch vụ tính phí.</div>';
+
+                        html += `
+                            <div class="voucher-card" style="padding:0; overflow:hidden; grid-column: 1 / -1; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-color: transparent;">
+                                <div style="padding:20px; cursor:pointer; background: linear-gradient(to right, #ffffff, #f9f9f9);" onclick="
+                                    const content = document.getElementById('${groupId}'); 
+                                    const icon = document.getElementById('icon-${groupId}');
+                                    if (content.style.display === 'none') {
+                                        content.style.display = 'block';
+                                        icon.style.transform = 'rotate(180deg)';
+                                    } else {
+                                        content.style.display = 'none';
+                                        icon.style.transform = 'rotate(0deg)';
+                                    }
+                                ">
+                                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 8px;">
+                                        <h4 style="margin: 0; color: var(--primary); font-size: 18px;">${plan.plan_name} <span style="font-size:13px; font-weight:normal; color:var(--text-muted); background: #eee; padding: 2px 8px; border-radius: 12px; margin-left: 8px;">${planBookings.length} dịch vụ</span></h4>
+                                        <span class="badge-confirmed" style="background: ${plan.status === 'paid' || plan.status === 'confirmed' ? 'var(--primary)' : plan.status === 'in_progress' ? '#febb02' : '#64748b'}; color: white;">${plan.status === 'paid' || plan.status === 'confirmed' ? 'Hoàn tất' : plan.status === 'in_progress' ? 'Đang thực hiện' : 'Đã lưu'}</span>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; font-size:14px; color:var(--text-muted); align-items: flex-end;">
+                                        <span>Tổng giá trị: <strong style="color:var(--text-main); font-size: 16px;">${fmtTotal}</strong></span>
+                                        <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--primary);">
+                                            Chi tiết dịch vụ <span id="icon-${groupId}" style="transition: transform 0.3s; display: inline-block;">▼</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div id="${groupId}" style="display:none; padding: 0 20px 20px; border-top: 1px dashed var(--border); background: #fff;">
+                                    <div style="margin-top:16px; margin-bottom: 16px;">
+                                        <h5 style="margin-top: 0; margin-bottom: 8px; color: var(--text-main); font-size: 14px;">Danh sách dịch vụ đã đặt:</h5>
+                                        ${childrenHtml}
+                                    </div>
+                                    <div style="display: flex; gap: 12px; border-top: 1px solid #f0f0f0; padding-top: 16px;">
+                                        <a href="trip-planner.html?plan_id=${plan.plan_id}" class="btn btn-primary" style="flex: 1; text-align: center; text-decoration: none;">Mở chi tiết lịch trình</a>
+                                        <button class="btn btn-outline" style="color: #ef4444; border-color: #ef4444; font-weight: 600;" onclick="deleteTripBookings('${plan.plan_id}')">🗑️ Xóa chuyến đi</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                // 2. Standalone Bookings Section
+                if (standalone.length > 0) {
+                    if (finalizedPlans.length > 0) {
+                        html += `<h4 style="grid-column: 1 / -1; margin-top: 16px; margin-bottom: 8px; font-size: 18px; color: var(--text-main); border-bottom: 2px solid var(--border); padding-bottom: 8px;">Dịch vụ lẻ</h4>`;
+                    }
+                    
+                    standalone.forEach(b => {
+                        const fmt = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(b.price || b.totalPrice || 0);
+                        const typeLabel = b.type === 'stay' ? 'Khách sạn' : b.type === 'bus' ? 'Xe khách' : b.type === 'trip' ? 'Combo Chuyến đi' : 'Vé tham quan';
+                        
+                        let icon = '🎟️';
+                        if (b.type === 'stay') icon = '🏨';
+                        if (b.type === 'bus') icon = '🚌';
+
+                        html += `
+                            <div class="voucher-card" style="display: flex; flex-direction: column;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 12px;">
+                                    <h4 style="margin: 0; font-size: 16px; line-height: 1.4;">${icon} ${b.name}</h4>
+                                    <span class="badge-confirmed">${b.status}</span>
+                                </div>
+                                <div style="flex-grow: 1;">
+                                    <p style="margin-bottom: 8px;"><strong>Loại:</strong> ${typeLabel}</p>
+                                    <p style="margin-bottom: 8px;"><strong>Thanh toán:</strong> <span style="color: var(--primary); font-weight: 600;">${fmt}</span></p>
+                                </div>
+                                <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 12px; color: var(--text-muted);">Ngày đặt: ${new Date(b.date).toLocaleDateString('vi-VN')}</span>
+                                    <span class="voucher-id">Mã: ${b.id}</span>
+                                </div>
+                                <button onclick="cancelBooking('${b.id}')" style="margin-top: 12px; padding: 8px 16px; background: none; border: 1px solid #ef4444; color: #ef4444; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.2s;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='#ef4444'">✕ Hủy đặt chỗ</button>
+                            </div>
+                        `;
+                    });
+                }
+
+                bookingsContainer.innerHTML = html;
+            }
+
+            // Load Saved Places (Aggregated from all user's plans)
+            let savedIds = [];
+            allPlans.forEach(p => {
+                if (p.saved_places) {
+                    savedIds.push(...p.saved_places);
+                }
+            });
+            savedIds = [...new Set(savedIds)]; // Unique IDs
+            const savedContainer = document.getElementById('saved-container');
+            
+            if (savedIds.length === 0) {
+                savedContainer.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <p>Chưa có mục nào được lưu vào Wishlist.</p>
+                        <a href="explore.html" class="btn btn-outline" style="margin-top:16px;">Tìm địa điểm</a>
+                    </div>`;
+            } else {
+                // Fetch details from API
+                const allLocations = await window.TriplaAPI.getLocations();
+                const allBuses = await window.TriplaAPI.getBuses();
+                const allHotels = await window.TriplaAPI.getHotels();
+                
+                const savedLocations = allLocations.filter(loc => savedIds.includes(loc.id));
+                const savedBuses = allBuses.filter(bus => savedIds.includes(bus.id));
+                const savedHotels = allHotels.filter(hotel => savedIds.includes(hotel.id));
+                
+                savedLocations.forEach(loc => {
+                    savedContainer.innerHTML += `
+                        <div class="saved-card">
+                            <img src="${loc.images[0]}" alt="${loc.title}">
+                            <div class="saved-card-body">
+                                <h4>${loc.title}</h4>
+                                <p>${loc.city} • Địa điểm</p>
+                                <a href="location-detail.html?id=${loc.id}" class="btn btn-primary" style="text-align:center;">Xem chi tiết</a>
+                                <button onclick="removeSavedPlace('${loc.id}')" style="margin-top:8px; width:100%; padding:8px; background:none; border:1px solid #ef4444; color:#ef4444; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; transition:all 0.2s;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='#ef4444'">✕ Bỏ lưu</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                savedBuses.forEach(bus => {
+                    savedContainer.innerHTML += `
+                        <div class="saved-card">
+                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=400&h=250" alt="${bus.operator}">
+                            <div class="saved-card-body">
+                                <h4>Nhà xe ${bus.operator}</h4>
+                                <p>${bus.origin} - ${bus.destination} • Xe khách</p>
+                                <a href="bus-detail.html?id=${bus.id}" class="btn btn-primary" style="text-align:center;">Xem vé</a>
+                                <button onclick="removeSavedPlace('${bus.id}')" style="margin-top:8px; width:100%; padding:8px; background:none; border:1px solid #ef4444; color:#ef4444; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; transition:all 0.2s;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='#ef4444'">✕ Bỏ lưu</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                savedHotels.forEach(hotel => {
+                    savedContainer.innerHTML += `
+                        <div class="saved-card">
+                            <img src="${hotel.images && hotel.images.length ? hotel.images[0] : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=400&h=250'}" alt="${hotel.name}">
+                            <div class="saved-card-body">
+                                <h4>${hotel.name}</h4>
+                                <p>${hotel.city} • Khách sạn</p>
+                                <a href="hotel-detail.html?id=${hotel.id}" class="btn btn-primary" style="text-align:center;">Xem phòng</a>
+                                <button onclick="removeSavedPlace('${hotel.id}')" style="margin-top:8px; width:100%; padding:8px; background:none; border:1px solid #ef4444; color:#ef4444; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; transition:all 0.2s;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='#ef4444'">✕ Bỏ lưu</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        async function deleteTripBookings(planId) {
+            if (!confirm(`Bạn có chắc chắn muốn xóa chuyến đi này khỏi hồ sơ?`)) return;
+            
+            // Delete Plan
+            await window.TriplaAPI.deletePlan(planId);
+            
+            // Delete Bookings associated with this Plan
+            const bookings = JSON.parse(localStorage.getItem('triplaBookings') || '[]');
+            const newBookings = bookings.filter(b => b.plan_id !== planId);
+            localStorage.setItem('triplaBookings', JSON.stringify(newBookings));
+            
+            // Re-render
+            const bookingsContainer = document.getElementById('bookings-container');
+            if (bookingsContainer) bookingsContainer.innerHTML = '';
+            loadPrivateData();
+        }
+
+        function deleteStandaloneBooking(bookingId) {
+            if (!confirm(`Bạn có chắc chắn muốn hủy dịch vụ lẻ này?`)) return;
+            const bookings = JSON.parse(localStorage.getItem('triplaBookings') || '[]');
+            const newBookings = bookings.filter(b => b.id !== bookingId && b.booking_code !== bookingId);
+            localStorage.setItem('triplaBookings', JSON.stringify(newBookings));
+            
+            // Re-render
+            const bookingsContainer = document.getElementById('bookings-container');
+            if (bookingsContainer) bookingsContainer.innerHTML = '';
+            loadPrivateData();
+        }
+
+        function cancelBooking(bookingId) {
+            if (!confirm('Bạn có chắc muốn hủy đặt chỗ này?')) return;
+            const bookings = JSON.parse(localStorage.getItem('triplaBookings') || '[]');
+            const newBookings = bookings.filter(b => b.id !== bookingId);
+            localStorage.setItem('triplaBookings', JSON.stringify(newBookings));
+            
+            const bookingsContainer = document.getElementById('bookings-container');
+            if (bookingsContainer) bookingsContainer.innerHTML = '';
+            loadPrivateData();
+        }
+
+        async function removeSavedPlace(placeId) {
+            if (!confirm('Bỏ lưu địa điểm này khỏi tất cả các chuyến đi?')) return;
+            const currentUser = JSON.parse(localStorage.getItem('triplaUser') || 'null');
+            const userId = currentUser ? currentUser.id : 'u1';
+            
+            // Remove from all plans
+            const allPlans = await window.TriplaAPI.getPlans(userId);
+            for (let i = 0; i < allPlans.length; i++) {
+                if (allPlans[i].saved_places && allPlans[i].saved_places.includes(placeId)) {
+                    allPlans[i].saved_places = allPlans[i].saved_places.filter(id => id !== placeId);
+                    await window.TriplaAPI.savePlan(allPlans[i]);
+                }
+            }
+            
+            const savedContainer = document.getElementById('saved-container');
+            if (savedContainer) savedContainer.innerHTML = '';
+            loadPrivateData();
+        }
+    </script>
+</body>
+</html>

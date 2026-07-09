@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+        <nav>
+            <a href="index.html">Community</a>
+            <a href="booking.html">Booking</a>
+            <a href="trip-planner.html">Planning</a>
+            <span id="auth-links"></span>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 600px; margin-top: 64px;">
+        <div style="background: var(--card-bg); padding: 32px; border-radius: 16px; border: 1px solid var(--border); text-align: center;">
+            <h2 style="margin-bottom: 8px;">Chào mừng đến Tripla</h2>
+            <p style="color: var(--text-muted); margin-bottom: 32px; font-size: 14.4px;">Chọn một tài khoản Mockup để trải nghiệm tính năng</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+                <div class="user-mockup-card" onclick="quickLogin('u1')" style="border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; display: flex; align-items: center; gap: 16px; text-align: left; transition: 0.2s;">
+                    <img src="data/profiles/user_images/Nguyễn Hoàng Vy.png" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <div style="font-weight: 600; font-size: 15px;">Nguyễn Hoàng Vy</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Traveler</div>
+                    </div>
+                </div>
+                
+                <div class="user-mockup-card" onclick="quickLogin('u2')" style="border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; display: flex; align-items: center; gap: 16px; text-align: left; transition: 0.2s;">
+                    <img src="data/profiles/user_images/Ngô Minh Thùy.jpg" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <div style="font-weight: 600; font-size: 15px;">Ngô Minh Thùy</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Traveler</div>
+                    </div>
+                </div>
+                
+                <div class="user-mockup-card" onclick="quickLogin('u3')" style="border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; display: flex; align-items: center; gap: 16px; text-align: left; transition: 0.2s;">
+                    <img src="data/profiles/user_images/Trần Thị Nhật Minh.jpg" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <div style="font-weight: 600; font-size: 15px;">Trần Thị Nhật Minh</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Traveler</div>
+                    </div>
+                </div>
+                
+                <div class="user-mockup-card" onclick="quickLogin('u4')" style="border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; display: flex; align-items: center; gap: 16px; text-align: left; transition: 0.2s;">
+                    <img src="data/profiles/user_images/Võ Lê Quỳnh Nga.jpg" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <div style="font-weight: 600; font-size: 15px;">Võ Lê Quỳnh Nga</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Traveler</div>
+                    </div>
+                </div>
+                
+                <div class="user-mockup-card" onclick="quickLogin('a1')" style="border: 1px solid var(--primary); border-radius: 12px; padding: 16px; cursor: pointer; display: flex; align-items: center; gap: 16px; text-align: left; transition: 0.2s; grid-column: span 2; background: rgba(0, 112, 243, 0.05);">
+                    <img src="data/profiles/admin_images/Trần Duy Thanh.png" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                    <div>
+                        <div style="font-weight: 600; font-size: 15px; color: var(--primary);">Trần Duy Thanh (Admin)</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Quản trị viên</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html" style="display: inline-block; color: var(--text-muted); text-decoration: none; font-size: 14.4px; padding: 8px 16px; border-radius: 8px; background: #f0f0f0;">Tiếp tục dưới quyền Khách (Guest)</a>
+        </div>
+    </main>
+    <style>
+        .user-mockup-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: var(--primary) !important;
+        }
+    </style>
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function quickLogin(userId) {
+            const users = {
+                'u1': { id: 'u1', name: 'Nguyễn Hoàng Vy', email: 'vynhk24411e@st.uel.edu.vn', role: 'traveler', avatar: 'data/profiles/user_images/Nguyễn Hoàng Vy.png' },
+                'u2': { id: 'u2', name: 'Ngô Minh Thùy', email: 'thuynmk24411e@st.uel.edu.vn', role: 'traveler', avatar: 'data/profiles/user_images/Ngô Minh Thùy.jpg' },
+                'u3': { id: 'u3', name: 'Trần Thị Nhật Minh', email: 'minhttnk24411e@st.uel.edu.vn', role: 'traveler', avatar: 'data/profiles/user_images/Trần Thị Nhật Minh.jpg' },
+                'u4': { id: 'u4', name: 'Võ Lê Quỳnh Nga', email: 'ngavlqk24411e@st.uel.edu.vn', role: 'traveler', avatar: 'data/profiles/user_images/Võ Lê Quỳnh Nga.jpg' },
+                'a1': { id: 'a1', name: 'Trần Duy Thanh', email: 'admin@tripla.com', role: 'admin', avatar: 'data/profiles/admin_images/Trần Duy Thanh.png' }
+            };
+
+            const userData = users[userId];
+            if (!userData) return;
+            
+            localStorage.setItem('triplaUser', JSON.stringify(userData));
+            
+            // Handle redirect from URL if present
+            const params = new URLSearchParams(window.location.search);
+            let redirectUrl = params.get('redirect') || 'index.html';
+            
+            if (userData.role === 'admin') {
+                redirectUrl = 'admin.html';
+            }
+            
+            window.location.href = redirectUrl;
+        }
+    </script>
+</body>
+</html>

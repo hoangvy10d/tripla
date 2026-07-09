@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking & Khám phá - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/hotel.css">
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="index.html">Community</a>
+                <a href="booking.html" class="active">Booking</a>
+                <a href="trip-planner.html">Planning</a>
+                <a href="about.html">About Us</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+                <h1>Khám phá & Đặt dịch vụ</h1>
+                <p style="color:var(--text-muted);">Tìm kiếm địa điểm đẹp, khách sạn tốt và chuyến xe phù hợp với bạn.</p>
+
+        <div class="booking-tabs">
+            <button class="booking-tab active" data-tab="locations">Địa điểm tham quan</button>
+            <button class="booking-tab" data-tab="hotels">Khách sạn</button>
+            <button class="booking-tab" data-tab="buses">Xe khách</button>
+        </div>
+
+        <div id="tab-locations" class="tab-content">
+            <div class="hotel-search-bar">
+                <div class="search-field" style="flex: 2;">
+                    <label>Tên địa điểm</label>
+                    <input type="text" id="loc-search-name" placeholder="Ví dụ: Cầu Vàng...">
+                </div>
+                <div class="search-field">
+                    <label>Thành phố</label>
+                    <select id="loc-search-city" class="form-control" style="border:none; border-radius:8px; padding:12.8px;"><option value="">Tất cả</option></select>
+                </div>
+                <button class="btn btn-primary btn-search-hotel" onclick="filterLocations()">Tìm kiếm</button>
+            </div>
+            
+            <div class="hotel-layout">
+                <aside class="hotel-sidebar">
+                    <h3 style="margin-bottom:16px; font-size:17.6px;">Bộ lọc Địa điểm</h3>
+                    <div class="filter-group">
+                        <div class="filter-title">Loại hình</div>
+                        <label class="filter-item"><input type="checkbox" value="attraction" class="loc-cat-filter"> Điểm tham quan</label>
+                        <label class="filter-item"><input type="checkbox" value="restaurant" class="loc-cat-filter"> Nhà hàng</label>
+                        <label class="filter-item"><input type="checkbox" value="cafe" class="loc-cat-filter"> Quán Cafe</label>
+                    </div>
+                </aside>
+                <main class="hotel-results">
+                    <div class="results-header">
+                        <span id="loc-count">Tìm thấy 0 địa điểm</span>
+                        <select id="loc-sort" onchange="filterLocations()">
+                            <option value="recommended">Nổi bật nhất</option>
+                            <option value="rating-high">Đánh giá cao</option>
+                        </select>
+                    </div>
+                    <div id="locations-container" class="grid-container">
+                        Đang tải...
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <div id="tab-hotels" class="tab-content" style="display:none;">
+            <!-- Traveloka Style Search Bar -->
+            <div class="hotel-search-bar">
+                <div class="search-field">
+                    <label>Thành phố, Địa điểm</label>
+                    <input type="text" id="hotel-search-loc" placeholder="Thành phố hoặc Khách sạn...">
+                </div>
+                <div class="search-field">
+                    <label>Ngày nhận phòng</label>
+                    <input type="date" id="hotel-search-in">
+                </div>
+                <div class="search-field">
+                    <label>Ngày trả phòng</label>
+                    <input type="date" id="hotel-search-out">
+                </div>
+                <div class="search-field">
+                    <label>Khách và Phòng</label>
+                    <input type="text" value="1 Người lớn, 1 Phòng" readonly>
+                </div>
+                <button class="btn btn-primary btn-search-hotel" onclick="filterHotels()">🔍 Tìm kiếm</button>
+            </div>
+
+            <!-- 2-Column Layout -->
+            <div class="hotel-layout">
+                <!-- Left Sidebar Filters -->
+                <aside class="hotel-sidebar">
+                    <h3 style="margin-bottom:16px; font-size:17.6px;">Bộ lọc Khách sạn</h3>
+                    
+                    <div class="filter-group">
+                        <div class="filter-title">Hạng sao</div>
+                        <label class="filter-item"><input type="checkbox" value="5" class="star-filter"> ★★★★★ (5 sao)</label>
+                        <label class="filter-item"><input type="checkbox" value="4" class="star-filter"> ★★★★ (4 sao)</label>
+                        <label class="filter-item"><input type="checkbox" value="3" class="star-filter"> ★★★ (3 sao)</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title">Khoảng giá / đêm</div>
+                        <label class="filter-item"><input type="radio" name="price-filter" value="all" checked> Tất cả mức giá</label>
+                        <label class="filter-item"><input type="radio" name="price-filter" value="0-2500000"> Dưới 2.500.000đ</label>
+                        <label class="filter-item"><input type="radio" name="price-filter" value="2500000-5000000"> 2.500.000đ - 5.000.000đ</label>
+                        <label class="filter-item"><input type="radio" name="price-filter" value="5000000-99999999"> Trên 5.000.000đ</label>
+                    </div>
+                </aside>
+
+                <!-- Right Results List -->
+                <main class="hotel-results">
+                    <div class="results-header">
+                        <span id="hotel-count">Tìm thấy 0 khách sạn</span>
+                        <select id="hotel-sort" onchange="filterHotels()">
+                            <option value="recommended">Khuyên dùng</option>
+                            <option value="price-low">Giá thấp nhất</option>
+                            <option value="price-high">Giá cao nhất</option>
+                            <option value="rating-high">Điểm cao nhất</option>
+                        </select>
+                    </div>
+                    <div id="hotels-container" class="hotel-list">
+                        Đang tải...
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <div id="tab-buses" class="tab-content" style="display:none;">
+            <!-- Traveloka Style Search Bar -->
+            <div class="hotel-search-bar">
+                <div class="search-field">
+                    <label style="color:var(--text-main);">Điểm khởi hành</label>
+                    <select id="bus-search-origin" class="form-control" style="border:none; border-radius:8px; padding:12.8px;"><option value="">-- Chọn điểm đi --</option></select>
+                </div>
+                <div class="search-field">
+                    <label style="color:var(--text-main);">Điểm đến</label>
+                    <select id="bus-search-dest" class="form-control" style="border:none; border-radius:8px; padding:12.8px;"><option value="">-- Chọn điểm đến --</option></select>
+                </div>
+                <div class="search-field">
+                    <label style="color:var(--text-main);">Ngày đi</label>
+                    <input type="date" id="bus-search-date">
+                </div>
+                <button class="btn btn-primary btn-search-hotel" onclick="filterBuses()">Tìm xe</button>
+            </div>
+
+            <!-- 2-Column Layout -->
+            <div class="hotel-layout">
+                <!-- Left Sidebar Filters -->
+                <aside class="hotel-sidebar">
+                    <h3 style="margin-bottom:16px; font-size:17.6px;">Bộ lọc Xe khách</h3>
+                    
+                    <div class="filter-group">
+                        <div class="filter-title">Giờ khởi hành</div>
+                        <label class="filter-item"><input type="checkbox" value="morning" class="time-filter"> Sáng (06:00 - 12:00)</label>
+                        <label class="filter-item"><input type="checkbox" value="afternoon" class="time-filter"> Chiều (12:00 - 18:00)</label>
+                        <label class="filter-item"><input type="checkbox" value="evening" class="time-filter"> Tối (18:00 - 24:00)</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title">Nhà xe</div>
+                        <div id="operator-filters">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Results List -->
+                <main class="hotel-results">
+                    <div class="results-header">
+                        <span id="bus-count">Tìm thấy 0 chuyến xe</span>
+                        <select id="bus-sort" onchange="filterBuses()">
+                            <option value="time-asc">Giờ khởi hành sớm nhất</option>
+                            <option value="time-desc">Giờ khởi hành muộn nhất</option>
+                            <option value="price-low">Giá thấp nhất</option>
+                            <option value="price-high">Giá cao nhất</option>
+                        </select>
+                    </div>
+                    <div id="buses-container" class="hotel-list">
+                        Đang tải...
+                    </div>
+                </main>
+            </div>
+        </div>
+    </main>
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/booking.js?v=2"></script>
+</body>
+</html>

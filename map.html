@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bản Đồ Khám Phá - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body style="overflow: hidden; height: 100vh; display: flex; flex-direction: column;">
+    <header class="navbar">
+        <div class="navbar-inner" style="width: 100%; max-width: 100%;">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="index.html">Community</a>
+                <a href="booking.html">Booking</a>
+                <a href="trip-planner.html">Planning</a>
+                <a href="about.html">About Us</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content" style="flex: 1; padding: 0; max-width: 100%; display: flex; overflow: hidden;">
+            <div style="position: relative; height: 100%; width: 100%;">
+                <div id="full-map" style="height: 100%; width: 100%; z-index: 1;"></div>
+                
+                <!-- Floating Search Panel -->
+                <div style="position: absolute; top: 20px; left: 20px; z-index: 10; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 350px;">
+                    <h2 style="margin-bottom: 16px; font-size: 20px;">Tìm kiếm địa điểm</h2>
+                    <input type="text" class="form-control" placeholder="Ví dụ: Đà Nẵng, Bà Nà Hills..." style="width: 100%; margin-bottom: 16px;">
+                    
+                    <h3 style="font-size: 14.4px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">Gợi ý</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button class="btn btn-outline btn-sm" style="border-radius: 20px;">Điểm tham quan</button>
+                        <button class="btn btn-outline btn-sm" style="border-radius: 20px;">Khách sạn</button>
+                        <button class="btn btn-outline btn-sm" style="border-radius: 20px;">Nhà hàng</button>
+                        <button class="btn btn-outline btn-sm" style="border-radius: 20px;">Quán Cafe</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const map = L.map('full-map').setView([16.0544, 108.2022], 12); // Đà Nẵng
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            // Add some dummy markers
+            const markers = [
+                { lat: 16.0544, lng: 108.2022, title: "Trung tâm Đà Nẵng" },
+                { lat: 16.0678, lng: 108.2208, title: "Cầu Rồng" },
+                { lat: 15.9955, lng: 107.9897, title: "Bà Nà Hills" }
+            ];
+
+            markers.forEach(m => {
+                L.marker([m.lat, m.lng]).addTo(map)
+                    .bindPopup(`<b>${m.title}</b><br><a href="explore.html">Xem chi tiết</a>`);
+            });
+        });
+    </script>
+</body>
+</html>

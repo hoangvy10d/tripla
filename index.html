@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Feed - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/community.css">
+    <link rel="stylesheet" href="css/community_comment.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Community</a>
+                <a href="booking.html">Booking</a>
+                <a href="trip-planner.html">Planning</a>
+                <a href="about.html">About Us</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content community-layout">
+        <!-- FEED COLUMN -->
+        <div class="feed-column">
+                    <!-- Header & Search -->
+                    <div class="feed-header">
+                        <div style="flex:1;">
+                            <h1>Community Feed</h1>
+                            <p>Xem video trải nghiệm và câu chuyện du lịch từ cộng đồng.</p>
+                        </div>
+                        <div class="feed-search" style="margin-top: 16px;">
+                            <input type="text" id="community-search" placeholder="Tìm kiếm bài viết, hashtag..." class="form-control" style="width: 100%;" oninput="filterCommunity()">
+                        </div>
+                    </div>
+
+                    <!-- Tab Filter -->
+                    <div class="tab-bar">
+                        <button class="tab-btn active" data-tab="all">Tất cả</button>
+                        <button class="tab-btn" data-tab="reels">Videos</button>
+                        <button class="tab-btn" data-tab="posts">Stories</button>
+                    </div>
+
+                    <!-- Create Post -->
+                    <div id="create-post-container" class="base-card" style="margin-bottom: 32px;"></div>
+
+                    <!-- Feed Items -->
+                    <div id="feed-container"></div>
+                </div>
+
+                <!-- RIGHT SIDEBAR COLUMN -->
+                <div class="sidebar-column" id="sidebar">
+                    <div class="sidebar-card" style="margin-bottom: 24px;">
+                        <h3>Trending Topics</h3>
+                        <div id="trending-topics-container" style="display:flex; flex-direction:column; gap:8px; margin-top:16px;">
+                            <!-- JS Will Render Here -->
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card">
+                        <h3>Khám phá nhanh</h3>
+                        <p style="margin-top:8px;">Nhấn vào địa điểm được gắn thẻ trong bài đăng để xem thông tin chi tiết, đặt vé và khách sạn gần đó!</p>
+                        <a href="booking.html" class="btn btn-primary" style="width:100%; text-align:center; margin-top:16px;">Khám Phá Địa Điểm</a>
+                    </div>
+                </div>
+        </main>
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/community.js?v=2"></script>
+</body>
+</html>

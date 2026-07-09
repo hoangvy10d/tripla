@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="#" class="tab-btn active" data-tab="dashboard">Tổng quan</a>
+                <a href="#" class="tab-btn" data-tab="data">Quản lý Dữ liệu</a>
+                <a href="#" class="tab-btn" data-tab="bookings">Quản lý Đặt chỗ</a>
+                <a href="#" class="tab-btn" data-tab="community">Kiểm duyệt Cộng đồng</a>
+                <span id="auth-links"></span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+            <div>
+                <h1 style="font-size: 32px;">Admin Dashboard</h1>
+                <p style="color: var(--text-muted);">Quản lý hệ thống, đặt chỗ và nội dung cộng đồng.</p>
+            </div>
+        </div>
+
+        <!-- Admin Tabs Moved to Header -->
+
+        <!-- Tab Content: Dashboard -->
+        <div id="tab-dashboard" class="admin-tab-content" style="display: block;">
+            <!-- Stats Grid -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px;">
+                <div class="glass-card" style="padding: 24px;">
+                    <h3 style="color: var(--text-muted); font-size: 16px;">Tổng người dùng</h3>
+                    <p id="stat-users" style="font-size: 40px; font-weight: 800; color: var(--text-main);">0</p>
+                </div>
+                <div class="glass-card" style="padding: 24px;">
+                    <h3 style="color: var(--text-muted); font-size: 16px;">Doanh thu Booking</h3>
+                    <p id="stat-revenue" style="font-size: 40px; font-weight: 800; color: var(--text-main);">0 đ</p>
+                </div>
+                <div class="glass-card" style="padding: 24px;">
+                    <h3 style="color: var(--text-muted); font-size: 16px;">Tổng bài đăng (Community)</h3>
+                    <p id="stat-posts" style="font-size: 40px; font-weight: 800; color: var(--text-main);">0</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
+                <!-- Recent Activity -->
+                <div class="glass-card" style="padding: 24px;">
+                    <h2 style="margin-bottom: 24px; font-size: 20px;">Booking gần đây (Tổng quan)</h2>
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+                                <th style="padding: 12.8px 0;">ID</th>
+                                <th style="padding: 12.8px 0;">Khách hàng</th>
+                                <th style="padding: 12.8px 0;">Tổng tiền</th>
+                                <th style="padding: 12.8px 0;">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-recent-bookings">
+                            <!-- JS Will Render Here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- System Alerts -->
+                <div class="glass-card" style="padding: 24px;">
+                    <h2 style="margin-bottom: 24px; font-size: 20px;">Cảnh báo hệ thống</h2>
+                    <div style="display: flex; flex-direction: column; gap: 16px;" id="dashboard-alerts">
+                        <div style="padding: 16px; background: rgba(104, 180, 183, 0.1); border-left: 4px solid var(--secondary); border-radius: 4px;">
+                            <h4 style="color: var(--secondary); margin-bottom: 3.2px;">Hệ thống hoạt động tốt</h4>
+                            <p style="font-size: 14.4px; color: var(--text-main);">Không có lỗi hay cảnh báo nào.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Data Management -->
+        <div id="tab-data" class="admin-tab-content" style="display: none;">
+            <div class="glass-card" style="padding: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 style="font-size: 20px;">Quản lý Dịch vụ & Địa điểm</h2>
+                    <div style="display: flex; gap: 12px;">
+                        <select id="admin-data-filter" class="form-control" style="padding: 8px;" onchange="loadSystemData()">
+                            <option value="all">Tất cả danh mục</option>
+                            <option value="location">Địa điểm (Locations)</option>
+                            <option value="hotel">Khách sạn (Hotels)</option>
+                            <option value="bus">Xe khách (Buses)</option>
+                        </select>
+                        <input type="text" id="admin-data-search" placeholder="Tìm theo tên, ID..." class="form-control" style="width: 250px;" oninput="loadSystemData()">
+                    </div>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+                            <th style="padding: 12.8px 0; width: 80px;">ID</th>
+                            <th style="padding: 12.8px 0;">Ảnh</th>
+                            <th style="padding: 12.8px 0;">Tên dịch vụ</th>
+                            <th style="padding: 12.8px 0;">Danh mục</th>
+                            <th style="padding: 12.8px 0;">Giá (Tham khảo)</th>
+                            <th style="padding: 12.8px 0; text-align: right;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-data-list">
+                        <!-- JS Will Render Here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab Content: Bookings -->
+        <div id="tab-bookings" class="admin-tab-content" style="display: none;">
+            <div class="glass-card" style="padding: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 style="font-size: 20px;">Quản lý toàn bộ Đặt chỗ</h2>
+                    <input type="text" id="admin-booking-search" placeholder="Tìm theo ID, Tên KH..." class="form-control" style="width: 300px;">
+                </div>
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+                            <th style="padding: 12.8px 0;">ID Đặt chỗ</th>
+                            <th style="padding: 12.8px 0;">Người đặt</th>
+                            <th style="padding: 12.8px 0;">Loại/Dịch vụ</th>
+                            <th style="padding: 12.8px 0;">Giá trị</th>
+                            <th style="padding: 12.8px 0;">Ngày đặt</th>
+                            <th style="padding: 12.8px 0;">Trạng thái</th>
+                            <th style="padding: 12.8px 0; text-align: right;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-bookings-list">
+                        <!-- JS Will Render Here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab Content: Community -->
+        <div id="tab-community" class="admin-tab-content" style="display: none;">
+            <div class="glass-card" style="padding: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 style="font-size: 20px;">Kiểm duyệt Cộng đồng</h2>
+                    <input type="text" id="admin-community-search" placeholder="Tìm người đăng, nội dung..." class="form-control" style="width: 300px;">
+                </div>
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+                            <th style="padding: 12.8px 0; width: 60px;">ID</th>
+                            <th style="padding: 12.8px 0;">Người đăng</th>
+                            <th style="padding: 12.8px 0;">Nội dung/Caption</th>
+                            <th style="padding: 12.8px 0;">Loại</th>
+                            <th style="padding: 12.8px 0; text-align: right;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-community-list">
+                        <!-- JS Will Render Here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+
+    
+    <footer class="tripla-footer" style="padding: 24px; text-align: center; background: var(--card-bg); border-top: 1px solid var(--border); margin-top: 48px;">
+        <div style="color: var(--text-muted); font-size: 14.4px;">
+            &copy; 2026 Tripla Admin Portal. Hệ thống quản trị nội bộ.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

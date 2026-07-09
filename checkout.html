@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+        <nav>
+            <a href="index.html">Community</a>
+            <a href="booking.html" class="active">Booking</a>
+            <a href="trip-planner.html">Planning</a>
+            <span id="auth-links"></span>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Thanh toán</h1>
+        <div class="checkout-layout">
+            <div class="checkout-card">
+                <h2>Chọn phương thức thanh toán</h2>
+                <div class="payment-methods">
+                    <div class="payment-option selected" onclick="selectPayment('vietqr', this)">
+                        <input type="radio" name="payment" checked> <label>Chuyển khoản VietQR</label>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('momo', this)">
+                        <input type="radio" name="payment"> <label>Ví MoMo</label>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('card', this)">
+                        <input type="radio" name="payment"> <label>Thẻ tín dụng</label>
+                    </div>
+                </div>
+
+                <div id="payment-detail">
+                    <div class="qr-box">
+                        <p style="font-weight:bold; margin-bottom:16px;">Quét mã QR để thanh toán</p>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TRIPLA-PAYMENT-DEMO" alt="QR Code">
+                        <p style="font-size:12.8px; color:var(--text-muted); margin-top:12px;">Nội dung CK: TRIPLA-<span id="qr-code">DEMO123</span></p>
+                    </div>
+                </div>
+
+                <div id="card-form" style="display:none; margin-top:16px;">
+                    <div class="form-group"><label>Số thẻ</label><input class="form-control" placeholder="4242 4242 4242 4242"></div>
+                    <div style="display:flex; gap:16px;">
+                        <div class="form-group" style="flex:1"><label>MM/YY</label><input class="form-control" placeholder="12/28"></div>
+                        <div class="form-group" style="flex:1"><label>CVV</label><input class="form-control" placeholder="123"></div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top:16px;">
+                    <label>Mã giảm giá (Promo Code)</label>
+                    <div style="display:flex; gap:8px;">
+                        <input class="form-control" id="promo-input" placeholder="VD: TRIPLAHE30">
+                        <button class="btn btn-outline" onclick="applyPromo()">Áp dụng</button>
+                    </div>
+                    <p id="promo-msg" style="font-size:12.8px; margin-top:4.8px;"></p>
+                </div>
+
+                <button class="btn btn-primary" style="width:100%; margin-top:24px; padding:12.8px; font-size:17.6px;" onclick="confirmPayment()">
+                    Xác nhận Thanh toán
+                </button>
+            </div>
+
+            <div class="summary-card">
+                <h3>Tóm tắt đơn hàng</h3>
+                <div id="summary-name" style="padding: 12px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px;">
+                    <div style="color:var(--text-muted); margin-bottom: 8px;">Dịch vụ</div>
+                    <div style="font-weight: 500; color: var(--text-main); line-height: 1.5;">—</div>
+                </div>
+                <div id="summary-type" class="summary-row"><span>Loại</span><span>—</span></div>
+                <div id="summary-price" class="summary-row"><span>Giá gốc</span><span>—</span></div>
+                <div id="summary-discount" class="summary-row" style="display:none"><span>Giảm giá</span><span style="color:var(--primary)">—</span></div>
+                <p class="summary-total">Tổng: <span id="summary-total">—</span></p>
+            </div>
+        </div>
+    </main>
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const PROMOS = { 'TRIPLAHE30': 0.30, 'DANANGHOT': 0.20, 'WELCOME10': 0.10 };
+        let selectedMethod = 'vietqr';
+        let discount = 0;
+        let originalPrice = 0;
+        let itemName = '';
+        let itemType = '';
+        let locId = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams(window.location.hash.substring(1));
+            itemType = params.get('type') || hashParams.get('type') || 'attraction';
+            itemName = decodeURIComponent(params.get('name') || hashParams.get('name') || 'Dịch vụ Tripla');
+            const itemDetails = decodeURIComponent(params.get('details') || hashParams.get('details') || '');
+            originalPrice = parseInt(params.get('price') || hashParams.get('price') || '0');
+            locId = params.get('loc_id') || hashParams.get('loc_id') || params.get('id') || hashParams.get('id') || '';
+
+            document.getElementById('summary-name').querySelector('div:last-child').textContent = itemName;
+            if (itemDetails) {
+                const detailsDiv = document.createElement('div');
+                detailsDiv.style.fontSize = '12px';
+                detailsDiv.style.color = 'var(--text-muted)';
+                detailsDiv.style.marginTop = '4px';
+                detailsDiv.textContent = itemDetails;
+                document.getElementById('summary-name').appendChild(detailsDiv);
+            }
+
+            document.getElementById('summary-type').querySelector('span:last-child').textContent = itemType === 'stay' ? '🏨 Đặt phòng' : itemType === 'bus' ? '🚌 Xe khách' : itemType === 'trip' ? '🎒 Combo Chuyến đi trọn gói' : '🎫 Vé tham quan';
+            document.getElementById('qr-code').textContent = 'TVL-' + Date.now().toString(36).toUpperCase();
+            updateTotal();
+        });
+
+        function selectPayment(method, el) {
+            selectedMethod = method;
+            document.querySelectorAll('.payment-option').forEach(o => { o.classList.remove('selected'); o.querySelector('input').checked = false; });
+            el.classList.add('selected');
+            el.querySelector('input').checked = true;
+
+            document.getElementById('payment-detail').style.display = method !== 'card' ? 'block' : 'none';
+            document.getElementById('card-form').style.display = method === 'card' ? 'block' : 'none';
+        }
+
+        function applyPromo() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            const msg = document.getElementById('promo-msg');
+            if (PROMOS[code]) {
+                discount = PROMOS[code];
+                msg.textContent = `Áp dụng thành công! Giảm ${discount * 100}%`;
+                msg.style.color = 'var(--primary)';
+            } else {
+                discount = 0;
+                msg.textContent = 'Mã không hợp lệ.';
+                msg.style.color = 'var(--text-main)';
+            }
+            updateTotal();
+        }
+
+        function updateTotal() {
+            const fmt = (v) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(v);
+            document.getElementById('summary-price').querySelector('span:last-child').textContent = fmt(originalPrice);
+            const discountRow = document.getElementById('summary-discount');
+            if (discount > 0) {
+                discountRow.style.display = 'flex';
+                discountRow.querySelector('span:last-child').textContent = '-' + fmt(originalPrice * discount);
+            } else {
+                discountRow.style.display = 'none';
+            }
+            const total = originalPrice * (1 - discount);
+            document.getElementById('summary-total').textContent = fmt(total);
+        }
+
+        async function confirmPayment() {
+            const userJson = localStorage.getItem('triplaUser');
+            const currentUser = userJson ? JSON.parse(userJson) : { id: 'u1', name: 'Người dùng Ẩn danh' };
+
+            const total = originalPrice * (1 - discount);
+            const btn = document.querySelector('.btn-primary[onclick="confirmPayment()"]');
+            btn.textContent = 'Đang xử lý...';
+            btn.disabled = true;
+
+            const bookingData = {
+                type: itemType,
+                name: itemName,
+                price: total,
+                method: selectedMethod,
+                original_id: locId
+            };
+
+            // Gọi Mock API tạo Booking (BRD Phase 2)
+            const res = await window.TriplaAPI.createBooking(bookingData);
+            
+            if (res.success) {
+                const booking = res.booking;
+
+                // Cập nhật localStorage tương thích ngược
+                const bookings = JSON.parse(localStorage.getItem('triplaBookings') || '[]');
+                
+                if (itemType === 'trip') {
+                    const pendingItems = JSON.parse(localStorage.getItem('triplaPendingTripItems') || '[]');
+                    const pendingPlanId = localStorage.getItem('triplaPendingTripPlanId');
+                    pendingItems.forEach((item, index) => {
+                        bookings.push({
+                            id: booking.booking_code + '_' + index,
+                            type: item.type,
+                            name: item.name,
+                            price: item.price,
+                            date: booking.created_at,
+                            status: 'confirmed',
+                            booking_code: booking.booking_code + '_' + index,
+                            parent_trip: itemName,
+                            plan_id: pendingPlanId,
+                            userId: currentUser.id,
+                            userName: currentUser.name
+                        });
+                    });
+                    
+                    // Mark the plan itself as paid
+                    if (pendingPlanId) {
+                        const userId = currentUser ? currentUser.id : 'u1';
+                        window.TriplaAPI.getPlans(userId).then(plans => {
+                            const p = plans.find(pl => pl.plan_id === pendingPlanId);
+                            if (p) {
+                                p.status = 'paid';
+                                window.TriplaAPI.savePlan(p);
+                            }
+                        });
+                    }
+                } else {
+                    bookings.push({
+                        id: booking.booking_code,
+                        ...booking,
+                        date: booking.created_at,
+                        status: 'confirmed',
+                        userId: currentUser.id,
+                        userName: currentUser.name
+                    });
+                }
+                
+                localStorage.setItem('triplaBookings', JSON.stringify(bookings));
+
+                if (itemType === 'trip') {
+                    // Trực tiếp hiện thông báo thành công và redirect về profile, không hỏi chọn plan
+                    const overlay = document.createElement('div');
+                    overlay.className = 'success-overlay';
+                    overlay.style = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(4px);';
+                    overlay.innerHTML = `
+                        <div class="success-modal" style="background:white;width:90%;max-width:440px;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.2);animation:slideUp 0.3s ease-out;">
+                            <div style="background:linear-gradient(135deg, var(--primary), #3da820);padding:40px 24px 32px;text-align:center;color:white;">
+                                <div style="width:72px;height:72px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:36px;">✓</div>
+                                <h2 style="margin:0 0 8px;font-size:24px;">Thanh toán thành công!</h2>
+                                <p style="margin:0;opacity:0.9;">Mã đặt chỗ: <strong style="letter-spacing:1px;">${booking.booking_code}</strong></p>
+                            </div>
+                            <div style="padding:24px;text-align:center;">
+                                <h3 style="font-size:16px;margin-bottom:8px;color:var(--text-main);">Chuyến đi của bạn đã sẵn sàng</h3>
+                                <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">Toàn bộ dịch vụ trong chuyến đi đã được lưu. Bạn có thể kiểm tra danh sách vé và dịch vụ trong Hồ sơ cá nhân.</p>
+                                <a href="profile.html" class="btn btn-primary" style="display:block;width:100%;padding:12px;font-weight:600;text-decoration:none;">Về Hồ sơ cá nhân</a>
+                            </div>
+                        </div>
+                        <style>@keyframes slideUp { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }</style>
+                    `;
+                    document.body.appendChild(overlay);
+                    return;
+                }
+
+                // Fetch plans cho user hiện tại (Only for single location tags)
+                const userId = currentUser ? currentUser.id : 'u1';
+                const plans = await window.TriplaAPI.getPlans(userId);
+                let planOptions = '<option value="">-- Chọn một chuyến đi hiện có --</option>';
+                plans.forEach(p => {
+                    planOptions += `<option value="${p.plan_id}">${p.plan_name}</option>`;
+                });
+                planOptions += '<option value="new">+ Tạo chuyến đi mới</option>';
+
+                // Bật Popup hỏi ý kiến lên kế hoạch
+                const overlay = document.createElement('div');
+                overlay.className = 'success-overlay';
+                overlay.style = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(4px);';
+                overlay.innerHTML = `
+                    <div class="success-modal" style="background:white;width:90%;max-width:440px;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.2);animation:slideUp 0.3s ease-out;">
+                        <div style="background:linear-gradient(135deg, var(--primary), #3da820);padding:40px 24px 32px;text-align:center;color:white;">
+                            <div style="width:72px;height:72px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:36px;">✓</div>
+                            <h2 style="margin:0 0 8px;font-size:24px;">Thanh toán thành công!</h2>
+                            <p style="margin:0;opacity:0.9;">Mã đặt chỗ: <strong style="letter-spacing:1px;">${booking.booking_code}</strong></p>
+                        </div>
+                        
+                        <div style="padding:24px;">
+                            <div style="background:var(--bg-light);border-radius:12px;padding:16px;margin-bottom:24px;">
+                                <div style="font-weight:600;margin-bottom:4px;color:var(--text-main);">${itemName}</div>
+                                <div style="font-size:13px;color:var(--text-muted);">Dịch vụ đã được ghi nhận. Bạn có thể kiểm tra trong phần vé của tôi.</div>
+                            </div>
+
+                            <div style="text-align:center;margin-bottom:24px;">
+                                <h3 style="font-size:16px;margin-bottom:8px;color:var(--text-main);">Tiếp tục lên lịch trình?</h3>
+                                <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Sắp xếp địa điểm này vào chuyến đi của bạn để không bỏ lỡ bất kỳ trải nghiệm nào.</p>
+                                
+                                <select id="checkout-plan-select" class="form-control" style="width:100%;margin-bottom:16px;padding:12px;background:#f9f9f9;border:1px solid #eee;border-radius:8px;font-size:14px;color:var(--text-main);">
+                                    ${planOptions}
+                                </select>
+                            </div>
+                            
+                            <div style="display:flex;gap:12px;">
+                                <a href="profile.html" class="btn btn-outline" style="flex:1;padding:12px;border:none;background:#f0f0f0;color:var(--text-main);font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none;">Để sau</a>
+                                <button class="btn btn-primary" style="flex:1;padding:12px;font-weight:600;box-shadow:0 4px 12px rgba(87,192,49,0.3);" onclick="addToPlanAndRedirect('${booking.booking_code}', '${encodeURIComponent(itemName)}')">Thêm vào Kế hoạch</button>
+                            </div>
+                        </div>
+                    </div>
+                    <style>
+                        @keyframes slideUp { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+                    </style>
+                `;
+                document.body.appendChild(overlay);
+            } else {
+                alert('Thanh toán thất bại, vui lòng thử lại.');
+                btn.textContent = 'Xác nhận Thanh toán';
+                btn.disabled = false;
+            }
+        }
+    </script>
+    <script>
+        function addToPlanAndRedirect(bookingCode, itemName) {
+            const select = document.getElementById('checkout-plan-select');
+            const planId = select.value;
+            if (!planId) {
+                alert('Vui lòng chọn một chuyến đi hoặc Tạo chuyến đi mới!');
+                return;
+            }
+            window.location.href = `trip-planner.html?booking_id=${bookingCode}&name=${itemName}&plan_id=${planId}&loc_id=${locId}`;
+        }
+    </script>
+</body>
+</html>

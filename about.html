@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về chúng tôi - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .about-hero {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 0 0 32px 32px;
+            margin-bottom: 48px;
+        }
+        .about-hero img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+        .about-hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        .about-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+        .about-hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 64px;
+        }
+        
+        .mission-section {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        .mission-text {
+            flex: 1;
+        }
+        .mission-text h2 {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 24px;
+        }
+        .mission-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+        .mission-image {
+            flex: 1;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .mission-image img {
+            width: 100%;
+            display: block;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .gallery-section {
+            margin-bottom: 80px;
+        }
+        .gallery-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--text-main);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .mission-section {
+                flex-direction: column;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="index.html">Community</a>
+                <a href="booking.html">Booking</a>
+                <a href="trip-planner.html">Planning</a>
+                <a href="about.html" class="active">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <img src="data/aboutus/3cauvangsunworldbanahills-16969421498741988162334.webp" alt="Ba Na Hills">
+            <div class="about-hero-content">
+                <h1>Về Tripla</h1>
+                <p class="slogan" style="font-size: 24px; margin-top: 16px; font-weight: 500;">Giác phóng người dùng khỏi những rào cản, biến việc lập kế hoạch du lịch trở thành một trải nghiệm cá nhân hóa đầy thú vị.</p>
+            </div>
+        </section>
+
+        <div class="about-container">
+            <!-- Mission Section -->
+            <section class="mission-section">
+                <div class="mission-text">
+                    <h2>Tầm nhìn & Sứ mệnh</h2>
+                    <p>Tại Tripla, chúng tôi tin rằng mỗi chuyến đi không chỉ là việc di chuyển từ nơi này đến nơi khác, mà là những trải nghiệm đáng giá và những kỷ niệm không thể nào quên. Sứ mệnh của chúng tôi là mang đến một hệ sinh thái du lịch trọn vẹn, nơi bạn có thể tìm thấy nguồn cảm hứng bất tận từ cộng đồng qua các đoạn video ngắn (Reels) chân thực nhất.</p>
+                    <p>Không chỉ dừng lại ở cảm hứng, công cụ <strong>Planning</strong> thông minh của chúng tôi cho phép bạn biến những giấc mơ đó thành hiện thực, từ việc sắp xếp lịch trình tối ưu đến việc đặt vé và phòng khách sạn một cách mượt mà nhất. Tripla mong muốn trở thành người bạn đồng hành tin cậy trên mọi nẻo đường của bạn.</p>
+                </div>
+                <div class="mission-image">
+                    <img src="data/aboutus/images.jpg" alt="Tripla Mission">
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section class="gallery-section">
+                <h2>Cảm hứng từ mọi miền tổ quốc</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="data/aboutus/83986-dia-diem-du-lich-mien-bac-mu-cang-chai-700x875.jpg" alt="Mù Cang Chải">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="data/aboutus/bien-viet-nam-2_1676708655.webp" alt="Biển Việt Nam">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="data/aboutus/tuyen-diem-du-lich-viet-nam-4.jpg" alt="Phong cảnh Việt Nam">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

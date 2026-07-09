@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết Địa điểm - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="css/hotel-detail.css">
+    <link rel="stylesheet" href="css/location-detail.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="index.html">Community</a>
+                <a href="booking.html" class="active">Booking</a>
+                <a href="trip-planner.html">Planning</a>
+                <a href="about.html">About Us</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    
+    <main class="container">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" id="loc-breadcrumbs" style="margin-top: 32px; margin-bottom: 16px; font-size: 14px; color: var(--text-muted);">
+            <a href="index.html" style="color: inherit; text-decoration: none;">Trang chủ</a> &gt; 
+            <a href="booking.html" style="color: inherit; text-decoration: none;">Booking</a> &gt; 
+            <span id="loc-breadcrumb-name"></span>
+        </nav>
+
+        <div class="detail-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+            <div>
+                <h1 id="loc-title" style="font-family: var(--font-heading); margin-bottom: 8px;"></h1>
+                <div class="detail-meta">
+                    <span id="loc-city"></span>
+                    <span id="loc-rating" style="color: var(--accent-yellow);">★</span>
+                    <span id="loc-category"></span>
+                </div>
+                <div id="loc-address" style="color: var(--text-muted); font-size: 14px; margin-top: 4px; display: none;"></div>
+            </div>
+
+        </div>
+
+        
+        <div class="detail-layout">
+            <div class="detail-main-content">
+                <!-- Gallery 16:9 (JS Populates) -->
+                <div class="detail-gallery" id="loc-gallery" style="margin-bottom: 32px;">
+                    <!-- JS will populate images -->
+                </div>
+
+                <!-- Amenities (Hotel only) -->
+                <div id="hotel-amenities-section" style="display: none; margin-bottom: 32px;">
+                    <h3>Tiện ích nổi bật</h3>
+                    <div id="hotel-amenities-list" class="amenities-grid"></div>
+                </div>
+
+                <!-- Description -->
+                <div style="margin-bottom: 32px;">
+                    <h3>Mô tả</h3>
+                    <p class="detail-desc" id="loc-desc" style="line-height: 1.8;"></p>
+                </div>
+                
+                <!-- Rooms (Hotel only) -->
+                <div id="hotel-rooms-section" style="display: none; margin-bottom: 32px;">
+                    <h3>Phòng trống</h3>
+                    <div class="rooms-table-container">
+                        <table class="rooms-table">
+                            <thead>
+                                <tr>
+                                    <th>Loại phòng</th>
+                                    <th>Sức chứa</th>
+                                    <th>Giá (mỗi đêm)</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="hotel-rooms-list">
+                                <!-- JS will populate -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3>Đánh giá từ cộng đồng</h3>
+                <div id="comment-input-container" style="display:flex; gap:8px; margin-bottom:16px;">
+                    <select id="loc-comment-rating" style="border:1px solid #eaeaea; border-radius:20px; padding:8px 12px; outline:none; font-size:14px; background:var(--card-bg); cursor:pointer;">
+                        <option value="5">5 Điểm</option>
+                        <option value="4">4 Điểm</option>
+                        <option value="3">3 Điểm</option>
+                        <option value="2">2 Điểm</option>
+                        <option value="1">1 Điểm</option>
+                    </select>
+                    <input type="text" id="loc-comment-input" placeholder="Thêm đánh giá/bình luận..." 
+                        style="flex:1; border:1px solid #eaeaea; border-radius:20px; padding:8px 12px; outline:none; font-size:14px;"
+                        onkeypress="if(event.key === 'Enter') addLocationComment()">
+                    <button onclick="addLocationComment()" class="btn btn-primary" id="loc-comment-btn" style="padding:6px 16px; border-radius:20px;">Gửi</button>
+                </div>
+                <div id="reviews-container"></div>
+            </div>
+            <div class="detail-sidebar">
+            <div class="detail-sidebar-sticky">
+                <div class="booking-card" style="margin-bottom: 24px;">
+                    <h3 id="booking-card-title">Đặt vé tham quan</h3>
+                    <p id="ticket-info" style="margin-bottom:16px;"></p>
+                    <p class="price-tag" id="loc-price"></p>
+                    
+                    <div id="booking-form-container" style="display: none; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px;">
+                        <div class="booking-form-group">
+                            <label for="booking-date">Ngày tham quan</label>
+                            <input type="date" id="booking-date" class="booking-form-control">
+                        </div>
+                        <div class="booking-form-group">
+                            <label for="booking-guests">Số lượng người</label>
+                            <input type="number" id="booking-guests" class="booking-form-control" min="1" value="1">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width:100%; margin-top:16px;" id="book-attraction-btn">Đặt vé ngay</button>
+                    <button class="btn btn-outline" style="width:100%; margin-top:8px; font-weight:600;" id="save-attraction-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:text-bottom;margin-right:4px;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                        Lưu vào Wishlist
+                    </button>
+                </div>
+                
+                <div id="detail-map" style="height: 300px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);"></div>
+            </div>
+</div>
+        </div>
+
+    </main>
+
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/partials.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/location-detail.js"></script>
+</body>
+</html>

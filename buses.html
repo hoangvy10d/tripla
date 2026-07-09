@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt vé Xe khách - Tripla</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/buses.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo"><img src="data/logo.png" alt="Tripla Logo"></a>
+            <nav class="nav-links">
+                <a href="index.html">Community</a>
+                <a href="booking.html" class="active">Booking</a>
+                <a href="trip-planner.html">Planning</a>
+                <a href="about.html">About Us</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+                <h1>Đặt vé Xe khách Giường nằm</h1>
+                <p style="color:var(--text-muted); margin-bottom: 32px;">Tìm và đặt vé xe khách liên tỉnh nhanh chóng.</p>
+
+                <div class="filter-bar" style="background: var(--card-bg); padding: 24px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.02); margin-bottom: 32px;">
+                    <select id="filter-origin" class="form-control" style="background: #F0F2F5;">
+                        <option value="">-- Điểm đi --</option>
+                    </select>
+                    <select id="filter-dest" class="form-control" style="background: #F0F2F5;">
+                        <option value="">-- Điểm đến --</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="filterBuses()">Tìm kiếm</button>
+                    <button class="btn btn-outline" onclick="showAllBuses()">Xem tất cả</button>
+                </div>
+
+                <div class="bus-grid" id="bus-container"></div>
+    </main>
+
+    
+    <footer class="tripla-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>Tripla</h3>
+                <p><strong>Câu chuyện thương hiệu:</strong> Nền tảng tiên phong kết hợp giữa Reels du lịch và công cụ lên lịch trình thông minh.</p>
+                <p><strong>Tầm nhìn & Sứ mệnh:</strong> Tối ưu hóa trải nghiệm lên kế hoạch du lịch cho người trẻ. Kết nối người dùng, Content Creator và các đối tác cung cấp dịch vụ.</p>
+            </div>
+                        <div class="footer-col">
+                <h4>Khám phá Tripla</h4>
+                <ul>
+                    <li><a href="index.html">Cộng đồng (Community)</a></li>
+                    <li><a href="booking.html">Đặt dịch vụ (Booking)</a></li>
+                    <li><a href="trip-planner.html">Lập lịch trình (Planning)</a></li>
+                    <li><a href="about.html">Về chúng tôi (About Us)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Điều khoản</h4>
+                <ul>
+                    <li><a href="policies.html#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="policies.html#hoan-huy">Chính sách Hoàn/Hủy</a></li>
+                    <li><a href="policies.html#dieu-khoan">Điều khoản sử dụng & Kiểm duyệt</a></li>
+                    <li><a href="policies.html#bao-mat">Chính sách bảo mật dữ liệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tripla Project - Web Development Coursework. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const buses = [
+            {id:"b1",operator:"Phương Trang (FUTA)",busNumber:"51B-281.93",origin:"Sài Gòn",destination:"Đà Lạt",departureTime:"08:00",arrivalTime:"15:00",price:300000,classType:"Giường nằm 40 chỗ",seatsAvailable:38,rating:4.7},
+            {id:"b2",operator:"Thành Bưởi",busNumber:"51B-302.11",origin:"Sài Gòn",destination:"Đà Lạt",departureTime:"23:00",arrivalTime:"06:00+1",price:380000,classType:"Limousine 34 Phòng VIP",seatsAvailable:34,rating:4.8},
+            {id:"b3",operator:"Lạc Hồng Limousine",busNumber:"49B-015.42",origin:"Đà Lạt",destination:"Sài Gòn",departureTime:"10:00",arrivalTime:"17:00",price:350000,classType:"Limousine 9 Ghế Massage",seatsAvailable:9,rating:4.6},
+            {id:"b4",operator:"Sao Việt",busNumber:"29B-192.84",origin:"Hà Nội",destination:"Sa Pa",departureTime:"07:00",arrivalTime:"13:00",price:320000,classType:"Giường nằm 40 chỗ",seatsAvailable:35,rating:4.5},
+            {id:"b5",operator:"Inter Bus Lines",busNumber:"29B-501.29",origin:"Hà Nội",destination:"Sa Pa",departureTime:"22:00",arrivalTime:"04:00+1",price:450000,classType:"Limousine 34 Phòng VIP",seatsAvailable:32,rating:4.9},
+            {id:"b6",operator:"Phúc Xuyên",busNumber:"14B-023.45",origin:"Hà Nội",destination:"Hạ Long",departureTime:"08:30",arrivalTime:"11:30",price:180000,classType:"Limousine 9 Ghế Massage",seatsAvailable:9,rating:4.7},
+            {id:"b7",operator:"Vân Đồn Xanh",busNumber:"14B-099.11",origin:"Hạ Long",destination:"Hà Nội",departureTime:"14:00",arrivalTime:"17:00",price:260000,classType:"Limousine 9 Ghế Massage",seatsAvailable:8,rating:4.8},
+            {id:"b8",operator:"Havel Limousine",busNumber:"43B-082.31",origin:"Đà Nẵng",destination:"Huế",departureTime:"09:00",arrivalTime:"11:30",price:180000,classType:"Limousine 9 Ghế Massage",seatsAvailable:9,rating:4.8},
+            {id:"b9",operator:"Tân Quang Dũng",busNumber:"74B-008.21",origin:"Đà Nẵng",destination:"Huế",departureTime:"14:30",arrivalTime:"17:00",price:150000,classType:"Giường nằm 40 chỗ",seatsAvailable:39,rating:4.4}
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Populate filter dropdowns
+            const origins = [...new Set(buses.map(b => b.origin))];
+            const dests = [...new Set(buses.map(b => b.destination))];
+            const originSelect = document.getElementById('filter-origin');
+            const destSelect = document.getElementById('filter-dest');
+            origins.forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.textContent = o; originSelect.appendChild(opt); });
+            dests.forEach(d => { const opt = document.createElement('option'); opt.value = d; opt.textContent = d; destSelect.appendChild(opt); });
+            renderBuses(buses);
+        });
+
+        function renderBuses(list) {
+            const container = document.getElementById('bus-container');
+            container.innerHTML = '';
+            if (list.length === 0) { container.innerHTML = '<p style="color:var(--text-muted); grid-column:1/-1;">Không tìm thấy chuyến xe nào.</p>'; return; }
+
+            list.forEach(bus => {
+                const fmt = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(bus.price);
+                const div = document.createElement('div');
+                div.className = 'bus-card';
+                div.innerHTML = `
+                    <div class="bus-route">${bus.origin} <span class="arrow">→</span> ${bus.destination}</div>
+                    <p style="font-weight:600;">${bus.operator}</p>
+                    <div class="bus-info">
+                        <span>${bus.departureTime} → ${bus.arrivalTime}</span>
+                        <span>${bus.classType}</span>
+                        <span>${bus.seatsAvailable} chỗ</span>
+                        <span>${bus.rating}</span>
+                    </div>
+                    <div class="bus-bottom">
+                        <span class="bus-price">${fmt}</span>
+                        <button class="btn btn-primary" onclick="bookBus('${bus.id}', '${bus.operator} (${bus.origin} → ${bus.destination})', ${bus.price})">Đặt vé</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function filterBuses() {
+            const origin = document.getElementById('filter-origin').value;
+            const dest = document.getElementById('filter-dest').value;
+            let filtered = buses;
+            if (origin) filtered = filtered.filter(b => b.origin === origin);
+            if (dest) filtered = filtered.filter(b => b.destination === dest);
+            renderBuses(filtered);
+        }
+
+        function showAllBuses() {
+            document.getElementById('filter-origin').value = '';
+            document.getElementById('filter-dest').value = '';
+            renderBuses(buses);
+        }
+
+        function bookBus(id, name, price) {
+            window.location.href = `checkout.html?type=bus&id=${id}&name=${encodeURIComponent(name)}&price=${price}`;
+        }
+    </script>
+</body>
+</html>
